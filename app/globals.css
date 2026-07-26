@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef2ff;
+  --foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #0d9488;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  /* Dot-grid pattern: 1px dots on a 24px grid using the background color */
+  --dot-color: rgba(99,122,210,0.18);
+  --dot-size: 1.5px;
+  --dot-spacing: 24px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* Subtle dot-grid for a "web/network" feel */
+  background-image: radial-gradient(circle, var(--dot-color) var(--dot-size), transparent var(--dot-size));
+  background-size: var(--dot-spacing) var(--dot-spacing);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Elegant fadeInUp animation for dashboard metrics */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Hero text stagger animations ─────────────────── */
+@keyframes heroBadge {
+  0%   { opacity: 0; transform: translateY(-20px) scale(0.85); }
+  60%  { transform: translateY(4px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heroTitle {
+  0%   { opacity: 0; transform: translateY(40px); letter-spacing: -0.08em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: -0.025em; }
+}
+@keyframes heroSubtitle {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-hero-badge {
+  opacity: 0;
+  animation: heroBadge 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
+}
+.animate-hero-title {
+  opacity: 0;
+  animation: heroTitle 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.animate-hero-subtitle {
+  opacity: 0;
+  animation: heroSubtitle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+.animate-hero-form {
+  opacity: 0;
+  animation: heroSubtitle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+/* ── Footer marquee ────────────────────────────────── */
+@keyframes footerMarquee {
+  0%   { transform: translateX(130%); opacity: 0; }
+  8%   { opacity: 1; }
+  30%, 65% { transform: translateX(0%); opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(-115%); opacity: 0; }
+}
+.animate-footer-marquee {
+  display: inline-block;
+  animation: footerMarquee 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ── Force dark navy on Analyze button (bypasses Tailwind v4 OKLCH) ── */
+.btn-analyze {
+  background-color: #1a3fad;
+  box-shadow: 0 2px 8px rgba(26, 63, 173, 0.35);
+}
+.btn-analyze:hover:not(:disabled) {
+  background-color: #122d8a;
+  box-shadow: 0 10px 28px rgba(18, 45, 138, 0.45);
+  transform: translateY(-3px);
+}
+.btn-analyze:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: 0 2px 8px rgba(26, 63, 173, 0.25);
+}
+.btn-analyze:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
