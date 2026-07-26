@@ -1,36 +1,182 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 PagePulse
 
-## Getting Started
+A modern web application that analyzes any public webpage and provides useful SEO and accessibility insights in seconds.
 
-First, run the development server:
+## 🌐 Live Demo
+
+https://page-pulse-sand.vercel.app
+
+## 📂 GitHub Repository
+
+https://github.com/singhnilesh9986/page-pulse
+
+---
+
+## ✨ Features
+
+- Analyze any public webpage
+- HTTP status detection
+- Response time measurement
+- Page title extraction
+- Meta description extraction
+- H1 tag count
+- Missing image ALT text count
+- Approximate word count
+- Responsive and modern UI
+- Robust error handling
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+
+### Backend
+- Next.js Route Handlers
+- Cheerio (HTML Parsing)
+
+---
+
+## 📦 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/singhnilesh9986/page-pulse.git
+```
+
+Go to the project directory
+
+```bash
+cd page-pulse
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📡 API
 
-To learn more about Next.js, take a look at the following resources:
+### Endpoint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+POST /api/analyze
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Request
 
-## Deploy on Vercel
+```json
+{
+  "url": "https://example.com"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Successful Response
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+{
+  "status": 200,
+  "responseTime": 243,
+  "title": "Example Domain",
+  "metaDescription": "...",
+  "h1Count": 1,
+  "missingAltCount": 0,
+  "wordCount": 185
+}
+```
+
+---
+
+## ❌ Error Handling
+
+The application gracefully handles:
+
+- Missing URL
+- Invalid URL
+- Unsupported protocol
+- Network errors
+- Request timeout
+- Non-HTML pages
+- Internal server errors
+
+---
+
+## 🧪 Testing
+
+The project includes automated tests covering:
+
+- Happy path
+- Invalid URL
+- Missing URL
+- Timeout handling
+- Non-HTML response handling
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+components/
+lib/
+public/
+```
+
+---
+
+## 💡 Design Decisions
+
+### 1. Next.js App Router
+
+Used the App Router to keep API routes and frontend in one project, simplifying development and deployment.
+
+### 2. Cheerio for HTML Parsing
+
+Cheerio provides fast and lightweight server-side HTML parsing without requiring a browser environment.
+
+### 3. Defensive Error Handling
+
+Input validation, timeout protection, and content-type validation ensure reliable behavior even when external websites respond unexpectedly.
+
+---
+
+## 🔮 Future Improvements
+
+- Lighthouse integration
+- Broken link detection
+- Open Graph preview
+- Export reports as PDF
+- SEO score calculation
+- Performance history
+
+---
+
+## 📜 Built For
+
+Digital Heroes – Software Development Task A & Task B
+
+---
+
+## 👨‍💻 Author
+
+Nilesh Singh
